@@ -1,0 +1,50 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+  <div class="register-container">
+    <div class="left-image">
+      {% if customer.image %}
+        <img src="{{ customer.image.url }}" alt="User Image">
+      {% else %}
+        <img src="{% static 'dashboard/images/bull.png' %}" alt="Bull and Gold">
+      {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="register-form" id="registerForm">
+      {% csrf_token %}
+      <h2>Register</h2>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Mobile No</label>
+      <input type="text" name="mobile" required>
+
+      <label>E-mail Id</label>
+      <input type="email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password" required>
+
+      <button type="submit">Register</button>
+   
+
+    
+      <p class="signup"> <a href="{% url 'login' %}">Already Have an Account?Login Here</a></p>
+       </form>
+  </div>
+
+
+  
+{% endblock %}

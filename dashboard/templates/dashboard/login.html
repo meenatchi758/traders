@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-container">
+  <div class="left-image">
+    {% if login_image %}
+      <img src="{{ login_image.image.url }}" alt="Login Image" />
+    {% else %}
+      <p>No image uploaded.</p>
+    {% endif %}
+  </div>
+
+  <div class="login-form">
+    <h2>Login</h2>
+    
+    {% if error %}
+      <p class="error" style="color: #ff4747; font-weight: 600; text-align: center;">{{ error }}</p>
+    {% endif %}
+    
+    <form method="POST" action="{% url 'login' %}">
+      {% csrf_token %}
+      <label for="email">E-mail Id</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <div class="forgot">
+        <a href="{% url 'register' %}">Forgot Your Password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <p class="signup"><a href="{% url 'register' %}">New Customer? Create Your Account</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

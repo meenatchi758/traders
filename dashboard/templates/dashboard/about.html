@@ -1,0 +1,87 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}About Us/Traco{% endblock %}
+
+{% block content %}
+<section class="about-banner" 
+         style="
+         background: url('{% if banner and banner.background %}{{ banner.background.url }}{% else %}{% static 'dashboard/images/about.jpg' %}{% endif %}') 
+         no-repeat center center/cover;
+         ">
+    <div class="banner-content" style="text-align:center; padding: 50px 20px;">
+        {% if banner %}
+            <h1>
+                <span style="color: black;">{{ banner.heading_black }}</span>
+                <span style="color: #aaff00;">{{ banner.heading_green }}</span>
+            </h1>
+        {% else %}
+            <p style="color:white; font-size:1.2rem;">
+                ⚠️ No About Banner added yet. Please add one in Django Admin.
+            </p>
+        {% endif %}
+    </div>
+</section><br><br>
+   <div class="container">
+    <h1>Who <span>are <span>We?</span></h1>
+    <p>
+      With over 20 years of experience in the financial markets, we’re more than just a trading<br>
+      platform — we’re a trusted partner in your trading journey.
+    <p>
+      Built on transparency, performance, and community, we’re here to help you trade<br>
+      smarter and grow stronger — every step of the way.
+    </p>
+    </p>
+  </div>
+ <div class="mission-section">
+    <div class="container">
+      <div class="mission-wrapper">
+        <div class="image-content">
+          {% if missions.image %}
+            <img src="{{ missions.image.url }}" alt="{{ missions.title }}">
+          {% endif %}
+        </div>
+        <div class="text-content">
+          <h2>{{ missions.title }}</h2>
+          <p>{{ missions.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Vision Section -->
+<div class="vision-section">
+  <div class="vision-wrapper">
+
+    <!-- Left: White Text Box -->
+    <div class="vision-text-box">
+      <h2>{{ vision.title }}</h2>
+      <p>{{ vision.description }}</p>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="vision-image-box">
+      {% if vision.image %}
+        <img src="{{ vision.image.url }}" alt="{{ vision.title }}">
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+
+<div class="container2   py-5">
+  <h1 class="text-center mb-5">Why Choose <span>Traco</span></h1>
+<div class="row g-4 flex-nowrap">
+  {% for card in cards %}
+    <div class="col-3" style="min-width: 280px;">
+        <div class="card-box">
+          <img src="{{ card.image.url }}" alt="Card Image">
+          <p>{{ card.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

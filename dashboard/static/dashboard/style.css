@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #111 !important;
+}
+
+.custom-navbar {
+  background-color: #0b0f0e !important; /* dark background */
+  padding: 1rem 2rem;
+}
+
+/* Logo */
+.navbar-brand span {
+  font-size: 28px;
+  font-weight: 700;
+  color: #aaff00 !important; /* neon green */
+  letter-spacing: 1px;
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff !important;  /* PURE WHITE text */
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #aaff00 !important; /* neon green hover + active */
+}
+
+/* User Icon */
+.user-icon .fa-user-circle {
+  font-size: 26px;
+  color: #fff; /* white by default */
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.user-icon .fa-user-circle:hover {
+  color: #aaff00;
+  transform: scale(1.1);
+}

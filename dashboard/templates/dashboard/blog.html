@@ -1,0 +1,77 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Blog/Traco{% endblock %}
+
+{% block content %}
+
+<section class="blog-banner">
+    <div class="blog-left">
+        <h1 class="high">Don’t Just Gain info<br>
+        <span>Build Knowledge</span></h1>
+        <p>
+            Whether you’re a new investor or a market expert,
+            we’ve got something for everyone at the <span class="brand">TRACO</span> blog
+        </p>
+    </div>
+<div class="blog-right">
+  <div class="oval-frame">
+    <img src="{{ banner.image.url }}" alt="Expert">
+  </div>
+</div>
+</section>
+
+<div class="tabs">
+  <button class="tab active" data-category="stocks">Stocks</button>
+  <button class="tab" data-category="mutual">Mutual Funds</button>
+  <button class="tab" data-category="finance">Personal Finance</button>
+  <button class="tab" data-category="stocks">Futures & Options</button>
+</div>
+
+<div class="card-container">
+  {% for card in cards %}
+  <div class="card" data-category="{{ card.category }}">
+    <div class="card-image">
+      <img src="{{ card.image.url }}" alt="{{ card.title }}">
+      <h3 class="card-title">{{ card.title }}</h3>
+    </div>
+    <div class="card-body">
+      <p class="meta">{{ card.meta }}</p>
+      <p class="desc">{{ card.description }}</p>
+    </div>
+  </div>
+  {% empty %}
+  <p>No blog cards available.</p>
+  {% endfor %}
+</div>
+
+<script>
+  function showCategory(category) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.remove("show");
+      if (card.dataset.category === category) {
+        card.classList.add("show");
+      }
+    });
+  }
+
+  // default load = stocks
+  showCategory("stocks");
+
+  // tab click events
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      showCategory(tab.dataset.category);
+    });
+  });
+</script>
+<br><br><br>
+<div class="more-wrapper">
+  <button class="more-button">
+    More &#8595;
+  </button>
+</div>
+
+{% endblock %}

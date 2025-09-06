@@ -1,0 +1,122 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Become a TRACO Partner{% endblock %}
+
+{% block content %}
+
+<div class="partner-container">
+ <div class="partner-image">
+  {% for partner in partner_images %}
+    <img src="{{ partner.image.url }}" alt="{{ partner.name }}">
+{% endfor %}
+
+</div>
+
+  <div class="partner-form">
+    <h2>Welcome to the First Step<br> of Becoming a <span>TRACO</span> Partner</h2>
+<br>
+<form id="partner-form">
+  {% csrf_token %}
+  <!-- your input fields -->
+  <input type="text" name="name" placeholder="Your Name">
+
+  <input type="text" name="phone" placeholder="Phone Number">
+
+    <input type="email" name="email" placeholder="E-mail Id">
+  <input type="text" name="city" placeholder="Select a City">
+  <input type="text" name="pincode" placeholder="Pin Code">
+  <div class="part">
+  <button type="submit">Send OTP</button></div>
+</form>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("partner-form");
+    
+    if (form) {
+      form.addEventListener("submit", function(event) {
+        event.preventDefault(); // stop form from refreshing
+
+        const formData = new FormData(form);
+
+        fetch("{% url 'send_otp' %}", {
+          method: "POST",
+          headers: {
+            "X-CSRFToken": formData.get("csrfmiddlewaretoken"),
+          },
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            alert("OTP sent successfully to " + data.email);
+          } else {
+            alert("Failed to send OTP: " + data.error);
+          }
+        })
+        .catch(error => {
+          alert("An error occurred: " + error);
+        });
+      });
+    }
+  });
+</script>
+
+
+
+    <div class="contact-info">
+      <p>Contact us Alternatively, you can contact<br> our Business Partner Team<br>
+      Phone Number :022 982231<br>
+      Email id :Businesspartner@tranco.in</p>
+    </div>
+  </div>
+</div>
+<div class="partners-container">
+    <h2 class="heading">People become partners to earn passive income and grow with a trusted brand.</h2>
+    <p class="sub-heading">They get access to high commissions, marketing support, and long-term business potential.</p>
+      <div class="divider"></div>
+      <br>
+    <div class="features">
+        <!-- Technology -->
+        <div class="feature">
+            <img src="{% static 'dashboard/images/icon1.png' %}" alt="Technology Icon" class="icon">
+            <div class="content">
+                <h3>Technology</h3>
+                <p>A customer-centric focus on technology with pioneering product launches like TradeTiger, 
+                   online browser-based trading, installable terminals, mobile, call n trade and in-person 
+                   trade through branch offices.</p>
+                   
+            </div>
+        </div>
+       
+
+        <!-- Training -->
+        <div class="feature">
+                 <img src="{% static 'dashboard/images/icon2.png' %}" alt="Technology Icon" class="icon">
+            <div class="content">
+                <h3>Training</h3>
+                <p>Comprehensive training for the business partner and their employees at the nearest branch.</p>
+            </div>
+        </div>
+
+        <!-- Research -->
+        <div class="feature">
+              <img src="{% static 'dashboard/images/icon3.png' %}" alt="Technology Icon" class="icon">
+            <div class="content">
+                <h3>Research</h3>
+                <p>In an information-centric business like ours, knowledge makes all the difference. 
+                   We deliver quality and in-depth research.</p>
+            </div>
+        </div>
+
+        <!-- Marketing Support -->
+        <div class="feature">
+                <img src="{% static 'dashboard/images/icon4.png' %}" alt="Technology Icon" class="icon">
+            <div class="content">
+                <h3>Marketing Support</h3>
+                <p>Facilitating business development by client level events, and activities for your outlet.</p>
+            </div>
+        </div>
+    </div>
+</div><br>
+{% endblock %}

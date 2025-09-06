@@ -1,0 +1,178 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Home/Traco{% endblock %}
+
+
+{% block content %}
+
+<section class="banner" style="background: url('{{ banner.background_chart.url }}') no-repeat center center/cover;">
+    <div class="banner-content">
+        <!-- Left Text Section -->
+        <div class="banner-text">
+            <p class="subtitle">
+                Keep Your Money Safe <span class="highlight">!!!!</span>
+            </p>
+            <h1 class="title">
+                 <span class="highligh">Build Confidence</span> With <br>
+                 <span class="highligh">Every Single</span> Trade. <br>
+                <span class="highlight">Invest for Your Future</span>
+            </h1>
+            <div class="divider1"></div>
+<br><br>
+            <!-- Avatars + Count -->
+            <div class="users">
+                {% if banner.user_1 %}<img src="{{ banner.user_1.url }}" alt="User">{% endif %}
+                {% if banner.user_2 %}<img src="{{ banner.user_2.url }}" alt="User">{% endif %}
+                {% if banner.user_3 %}<img src="{{ banner.user_3.url }}" alt="User">{% endif %}
+                {% if banner.user_4 %}<img src="{{ banner.user_4.url }}" alt="User">{% endif %}
+                {% if banner.user_5 %}<img src="{{ banner.user_5.url }}" alt="User">{% endif %}
+                <span class="user-count"><span class="high">500+</span><br>Realtime Users</span>
+            </div>
+<br>
+            <!-- Call to Action -->
+            <div class="cta">
+                <div class="cta-circle">
+                <img src="{% static 'dashboard/images/circle.png' %}" alt="Banner">
+                </div>
+                <div class="ctap">
+                <p>Your Trading Journey Started Here....</p></div>
+            </div>
+        </div>
+
+        <!-- Right Image Section -->
+        <div class="banner-img">
+            {% if banner.main_image %}
+                <img src="{{ banner.main_image.url }}" alt="Main Image">
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="twenty-section">
+    
+    <div class="twenty-content">
+        {% if twenty.main_image %}
+            <div class="twenty-number">
+                <img src="{{ twenty.main_image.url }}" alt="20 Years">
+            </div>
+        {% endif %}
+
+        <p class="twenty-description">
+            20 years of industry expertise, we've empowered thousands of traders 
+            to take control of their financial future. Our platform
+            <span class="highlight">combines proven experience with cutting-edge tools
+            to help you trade smarter, faster, and more confidently.</span>
+        </p>
+<div class="twenty-bottom">
+    <!-- Left -->
+    <div class="trusted">
+        <p>
+            <span class="highligh">Your</span> Trusted <br>
+            <span class="highligh"> Partners of</span> <strong>TRACO</strong>
+        </p>
+    </div>
+
+    <!-- Middle -->
+    <div class="right-text">
+        <p>
+            Built on trust. Driven by results.<br>
+            Your partner in every market move.
+        </p>
+    </div>
+
+    <!-- Right -->
+    {% if twenty.user_1 %}
+    <div class="twenty-phone">
+        <img src="{{ twenty.user_1.url }}" alt="Phone with Chart">
+    </div>
+    {% endif %}
+</div>
+
+</section>
+
+<!-- Wrapper for everything -->
+<div class="three-box-shadow-wrapper">
+
+  <!-- Shadow layer underneath -->
+  <div class="shadow-layer"></div>
+
+  <!-- Actual boxes -->
+  <div class="three-box-container">
+
+    <!-- Left Box -->
+    <div class="box box-left">
+      <div class="number">01.</div>
+      <div class="title">Service For Any<br>Level of Expertise.</div>
+    </div>
+
+    <!-- Center Box -->
+    <div class="box box-center">
+      <div class="number black">02.</div>
+      <div class="title black">Industries Best<br>Practices</div>
+      <div class="description black">
+        We follow the industry's best practices to ensure security, transparency, and performance at every level. From advanced risk management to ........
+      </div>
+   <a href="{% url 'about' %}" class="learn-more black" style="text-decoration: none; color: inherit;">
+  <strong>Learn More</strong> <span class="arrow">→</span>
+</a>
+
+    </div>
+
+    <!-- Right Box -->
+    <div class="box box-right">
+      <div class="number">03.</div>
+      <div class="title">Protected By<br>Insurance</div>
+    </div>
+
+  </div>
+</div>
+<br><br>
+
+<div class="work-section">
+    <h2 class="title">How it Works</h2>
+
+  <div class="works-list">
+    {% for work in works %}
+      {% if work.main_image %}
+        <img src="{{ work.main_image.url }}" alt="{{ work.title }}">
+      {% endif %}
+    {% empty %}
+      <p>No works available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="mobile-dashboardimage">
+      {% if dashboard.main_image %}
+        <img src="{{ dashboard.main_image.url }}" alt="{{ work.title }}">
+      {% endif %}
+</div>
+
+  <section class="community-section">
+    <h1>Build a <span class="highlight">Strong</span> Community</h1>
+    <p>
+      Join a global network of passionate traders. 
+      Share strategies, learn from experts, and grow together in a supportive, 
+      success-driven environment.
+    </p>
+  </section>
+
+<div class="business-image">
+  <div class="image-gallery">
+    <div class="row first-row">
+      {% for img in images|slice:":3" %}
+        <img src="{{ img.image.url }}" alt="{{ img.title }}">
+      {% endfor %}
+    </div>
+    <div class="row second-row">
+      {% for img in images|slice:"3:5" %}
+        <img src="{{ img.image.url }}" alt="{{ img.title }}">
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<br><br>
+
+{% endblock %}
